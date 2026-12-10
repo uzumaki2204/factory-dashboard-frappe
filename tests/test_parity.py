@@ -382,6 +382,36 @@ class ParityTests(unittest.TestCase):
         self.assertEqual(0,row['daily_target_quantity'])
         self.assertEqual([],row['time_slots'])
 
+    def test_group_with_single_canonical_line_data_keeps_plan_and_output(self):
+        canonical = dict(
+            line='310', line_code='310', line_name='C10X2', product_code='317H036A', report_count=1,
+            finished_quantity=10, daily_target_quantity=150, current_target_quantity=20, planned_quantity=1578,
+            worker_count=85, working_hours=9, ironing_delivery_quantity=0,
+            line_leader_name='Leader', technical_leader_name='Tech',
+            qc_total_quantity=0, defect_quantity=0, defect_events=0,
+            plan_start_date='2026-12-07', plan_shipment_date='2027-01-06',
+            time_slots=[dict(time_slot='S1', quantity=10, sort_order=1, start_time='07:30', is_visible=True, is_current=True)],
+        )
+        empty = dict(
+            line='311', line_code='311', line_name='C11X2', product_code='', report_count=0,
+            finished_quantity=0, daily_target_quantity=0, current_target_quantity=0, planned_quantity=0,
+            worker_count=0, working_hours=0, ironing_delivery_quantity=0,
+            line_leader_name='', technical_leader_name='',
+            qc_total_quantity=0, defect_quantity=0, defect_events=0,
+            plan_start_date=None, plan_shipment_date=None,
+            time_slots=[dict(time_slot='S1', quantity=0, sort_order=1, start_time='07:30', is_visible=True, is_current=True)],
+        )
+        with patch.object(metrics, 'line_summary', side_effect=[empty, canonical]):
+            row = metrics.panel_summary(['311', '310'], 'Chuyền 10-11X2', '2026-12-10', 'uqqc_input')
+        self.assertFalse(row['mixed_products'])
+        self.assertEqual('317H036A', row['product_code'])
+        self.assertEqual('2026-12-07', row['plan_start_date'])
+        self.assertEqual('2027-01-06', row['plan_shipment_date'])
+        self.assertEqual(1578, row['planned_quantity'])
+        self.assertEqual(10, row['finished_quantity'])
+        self.assertEqual(150, row['daily_target_quantity'])
+        self.assertEqual(10, row['time_slots'][0]['cumulative_quantity'])
+
 
 class SummaryTests(unittest.TestCase):
     def setUp(self):

@@ -230,7 +230,7 @@ def line_summary(line, production_date, mode):
 def panel_summary(lines, label, production_date, mode):
     entries = [line_summary(line, production_date, mode) for line in lines]
     products = {entry["product_code"] for entry in entries if entry["product_code"]}
-    mixed = len(products) > 1 or (len(entries) > 1 and any(not entry["product_code"] for entry in entries))
+    mixed = len(products) > 1
     checked = sum(entry["qc_total_quantity"] for entry in entries)
     defects = sum(entry["defect_quantity"] for entry in entries)
     slots = defaultdict(int)
