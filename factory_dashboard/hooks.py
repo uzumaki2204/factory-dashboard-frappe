@@ -11,7 +11,7 @@ add_to_apps_screen = [{
     "name": app_name,
     "title": message("ui.app_short_title", lang="vi"),
     "logo": "/assets/factory_dashboard/images/dashboard.svg",
-    "route": "/desk/productivity-dashboard",
+    "route": "/desk/factory-dashboard",
     "has_permission": "factory_dashboard.access.can_open",
 }]
 before_install = "factory_dashboard.install.before_install"
