@@ -14,16 +14,46 @@
   "sequence_id": 30,
   "content": "[{\"id\":\"fdDash\",\"type\":\"card\",\"data\":{\"card_name\":\"Dashboard\",\"col\":6}},{\"id\":\"fdConfig\",\"type\":\"card\",\"data\":{\"card_name\":\"Configuration\",\"col\":6}}]",
   "links": [
-    {"type": "Card Break", "label": "Dashboard", "link_count": 1},
-    {"type": "Link", "label": "Productivity Dashboard", "link_type": "Page", "link_to": "productivity-dashboard"},
-    {"type": "Card Break", "label": "Configuration", "link_count": 2},
-    {"type": "Link", "label": "Productivity Dashboard Device Config", "link_type": "DocType", "link_to": "Productivity Dashboard Device Config"},
-    {"type": "Link", "label": "Productivity Dashboard Settings", "link_type": "DocType", "link_to": "Productivity Dashboard Settings"}
+    {
+      "type": "Card Break",
+      "label": "Dashboard",
+      "link_count": 1
+    },
+    {
+      "type": "Link",
+      "label": "Productivity Dashboard",
+      "link_type": "Page",
+      "link_to": "productivity-dashboard",
+      "icon": "monitor"
+    },
+    {
+      "type": "Card Break",
+      "label": "Configuration",
+      "link_count": 2
+    },
+    {
+      "type": "Link",
+      "label": "Productivity Dashboard Device Config",
+      "link_type": "DocType",
+      "link_to": "Productivity Dashboard Device Config"
+    },
+    {
+      "type": "Link",
+      "label": "Productivity Dashboard Settings",
+      "link_type": "DocType",
+      "link_to": "Productivity Dashboard Settings"
+    }
   ],
   "shortcuts": [],
   "roles": [
-    {"role": "Productivity Dashboard Manager"},
-    {"role": "Productivity Viewer"},
-    {"role": "System Manager"}
+    {
+      "role": "Productivity Dashboard Manager"
+    },
+    {
+      "role": "Productivity Viewer"
+    },
+    {
+      "role": "System Manager"
+    }
   ]
 }
