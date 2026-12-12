@@ -20,3 +20,4 @@ after_migrate = "factory_dashboard.install.after_migrate"
 doctype_js = {
     "Productivity Dashboard Device Config": "public/js/productivity_dashboard_device_config.js",
 }
+app_include_js = ["/assets/factory_dashboard/js/dashboard_list_defaults.js"]
