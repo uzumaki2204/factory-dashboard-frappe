@@ -11,7 +11,7 @@ requires-python = ">=3.14"
 
 [tool.bench.frappe-dependencies]
 frappe = ">=16.53.0,<17.0.0"
-factory_management = ">=0.1.100,<0.2.0"
+factory_management = ">=0.1.101,<0.2.0"
 quality_control = ">=0.1.0,<0.2.0"
 factory_productivity = ">=0.1.12,<0.2.0"
 
